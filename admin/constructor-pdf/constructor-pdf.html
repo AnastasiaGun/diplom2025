@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конструктор PDF</title>
+    <link rel="stylesheet" href="style-constructor.css">
+		<script src="../auth.js"></script> 
+</head>
+	<body>
+		<div class="container">
+			<h1>Конструктор PDF</h1>
+			<a href="../dashboard.html" class="back-link">Назад</a>
+			<div class="button-container">
+				<input type="text" id="template-name" list="template-list" placeholder="Выберите или введите название шаблона" style="width: 100%; margin-bottom: 10px;">
+				<datalist id="template-list"></datalist>
+				<div class="f-buttons">
+					<button id="delete-template-button">Удалить шаблон</button>
+				</div>
+				
+					<div class="align-buttons-box">
+							<button class="align-button" data-alignment="left" onclick="alignText('left')">◀</button>
+							<button class="align-button" data-alignment="center" onclick="alignText('center')">⬝</button>
+							<button class="align-button" data-alignment="right" onclick="alignText('right')">▶</button>
+							<button class="align-button" data-alignment="justify" onclick="alignText('justify')">↔</button>
+					</div>
+					<div class="font-size-buttons-box">
+							<button class="font-size-button" data-size="8" onclick="setFontSize('8')">8</button>
+							<button class="font-size-button" data-size="10" onclick="setFontSize('10')">10</button>
+							<button class="font-size-button" data-size="12" onclick="setFontSize('12')">12</button>
+							<button class="font-size-button" data-size="14" onclick="setFontSize('14')">14</button>
+							<button class="font-size-button" data-size="16" onclick="setFontSize('16')">16</button>
+					</div>
+					<div class="f-buttons">
+							<button onclick="addNewPage()">Новая страница</button>
+							<button onclick="addIndent()">Добавить отступ</button>
+							<button id="insert-record-number">Вставить Номер Записи</button>
+					</div>
+					<div class="label-buttons">
+							<select id="label-select"></select>
+							<button onclick="insertLabel()">Вставить метку</button>
+					</div>
+			</div>
+			
+			<textarea id="text-input" placeholder="Введите текст здесь..."></textarea><br>        <button class="generate-pdf-button" onclick="generatePDF()">Сохранить и сгенерировать PDF</button>
+	</div>
+	<script src="constructor-pdf.js"></script>
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	<script>
+		window.onload = function() {
+				checkUserAuthentication([2]); // Разрешить доступ для секретарей (1) и администраторов (2)
+		};
+	</script>
+	</body>
+</html>

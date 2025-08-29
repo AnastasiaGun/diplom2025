@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация</title>
+    <link rel="stylesheet" href="..\assets\css\style-for-form.css"> 
+		<style>
+			body {
+					display: flex;
+					justify-content: center;
+					align-items: center;
+					min-height: 100vh;
+			}
+			.container {
+					width: 90%;
+					max-width: 720px;
+					box-sizing: border-box;
+			}
+	</style>
+</head>
+<body>
+    <div class="container">
+        <h1>Регистрация</h1>
+        <form id="registrationForm">
+            <label for="full_name">Полное имя:</label>
+            <input type="text" id="full_name" required>
+
+            <label for="login">Логин:</label>
+            <input type="text" id="login" required>
+
+            <label for="password">Пароль:</label>
+            <input type="password" id="password" required>
+
+            <label for="confirm_password">Подтверждение пароля:</label>
+            <input type="password" id="confirm_password" required>
+
+            <button type="submit">Зарегистрироваться</button>
+        </form>
+
+        <div id="message"></div>
+    </div>
+    <script src="registration.js"></script>
+</body>
+</html>

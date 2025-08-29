@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель управления</title>
+    <link rel="stylesheet" href="..\assets\css\style-for-form.css"> 
+</head>
+<body>
+	<div class="container">
+			<h1>Панель управления</h1>
+			<p id="welcomeMessage"></p> <!-- Добавлено для приветствия -->
+			<p id="roleMessage"></p> <!-- Добавлено для отображения роли -->
+			
+			<!-- Кнопки для навигации -->
+			<div id="secretaryButtons" style="display: none;">
+				<button onclick="window.location.href='edit-submissions/submissions.html';">Список полученных форм</button>
+				<button onclick="window.location.href='constructor-table/edit.html';">Ход приема</button>
+			</div>
+			<div id="adminButtons" style="display: none;">
+				<button onclick="window.location.href='client/client.html';">Констуктор форм</button>
+				<button onclick="window.location.href='constructor-pdf/constructor-pdf.html';">Конструктор PDF</button>
+				<button onclick="window.location.href='constructor-table/table.html';">Конструктор таблиц</button>
+				
+				<button onclick="window.location.href='edit-submissions/submissions.html';">Список полученных форм</button>
+				<button onclick="window.location.href='redact-user/redact-user.html';">Редактр пользователей</button>
+				<button onclick="window.location.href='export/export-form.html';">Экспорт данных</button>
+			</div>
+
+			<button onclick="logout()" id="clearFieldsLink" >Выйти</button>
+	</div>
+	<script>
+			// Проверка токена при загрузке страницы
+			window.onload = async function() {
+					const token = localStorage.getItem('token');
+					if (!token) {
+							window.location.href = 'login.html'; // Переход на страницу авторизации, если токена нет
+					} else {
+							const response = await fetch('http://localhost:3000/dashboard', {
+									method: 'GET',
+									headers: {
+											'Authorization': `Bearer ${token}`
+									}
+							});
+
+							if (!response.ok) {
+									localStorage.removeItem('token'); // Удаляем токен, если он недействителен
+									window.location.href = 'login.html'; // Переход на страницу авторизации
+							} else {
+									const data = await response.json();
+									document.getElementById('welcomeMessage').innerText = `Добро пожаловать, ${localStorage.getItem('full_name')}!`;
+									
+									// Отображение сообщения в зависимости от статуса
+									const roleMessage = document.getElementById('roleMessage');
+									switch (data.status) {
+										case 0:
+											roleMessage.innerText = "Обратитесь к администратору для определения прав.";	
+											break;
+										case 1:
+											document.getElementById('secretaryButtons').style.display = 'block'; // Показываем кнопки для секретаря
+											break;
+										case 2:
+											document.getElementById('adminButtons').style.display = 'block'; // Показываем кнопки для администратора
+											break;
+										default:
+											roleMessage.innerText = "Неизвестная роль.";
+									}
+							}
+					}
+			};
+
+			function logout() {
+					localStorage.removeItem('token'); // Удаляем токен
+					localStorage.removeItem('full_name'); // Удаляем full_name
+					window.location.href = 'login.html'; // Переход на страницу авторизации
+			}
+	</script>
+	
+</body>
+</html>
+

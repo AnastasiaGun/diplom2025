@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Экспорт данных</title>
+		<link rel="stylesheet" href="..\..\assets\css\style-for-form.css"> 
+		<script src="../auth.js"></script> 
+</head>
+<body>
+	<div class="container">
+		<h1>Экспорт данных</h1>
+		<a href="../dashboard.html" class="back-link">Назад</a>
+    <button id="exportSqlBtn">Выгрузить таблицу SQL (custom_tables)</button>
+		<button id="exportSqlFormSubmissionsBtn">Выгрузить таблицу SQL (form_submissions)</button>
+    <button id="exportAllRecordsBtn">Выгрузить все записи (form_submissions)</button>
+
+    <h2>Выборочная выгрузка (form_submissions)</h2>
+    <input type="text" id="selectedIdsInput" placeholder="Введите ID через запятую (например, 1,2,3)">
+    <button id="exportSelectedRecordsBtn">Выгрузить выбранные записи</button>
+	</div>
+
+
+    <script src="export-form.js"></script>
+		<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	<script>
+		window.onload = function() {
+				checkUserAuthentication([2]); // Разрешить доступ для секретарей (1) и администраторов (2)
+		};
+	</script>
+</body>
+</html>

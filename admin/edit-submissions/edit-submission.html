@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактирование отправленной формы</title>
+    <link rel="stylesheet" href="../../assets/css/style-for-form.css">
+		<script src="../auth.js"></script> 
+</head>
+<body>
+    <div class="container">
+        <h1>Редактирование отправленной формы</h1>
+        <form id="editForm">
+            <input type="hidden" id="submissionId" name="submissionId">
+            <label for="submissionData">Данные:</label>
+            <textarea id="submissionData" name="submissionData" rows="10" required></textarea>
+            <button type="submit">Сохранить изменения</button>
+        </form>
+        <button onclick="window.location.href='submissions.html'">Назад к списку</button>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="edit-submission.js"></script>
+    <script>
+			window.onload = function() {
+					checkUserAuthentication([1,2]); // Разрешить доступ для секретарей (1) и администраторов (2)
+			};
+		</script>
+</body>
+</html>

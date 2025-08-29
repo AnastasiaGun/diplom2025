@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Форма для заполнения</title>
+    <link rel="stylesheet" href="..\..\assets\css\style-for-form-stud.css">
+</head>
+<body>
+    <div class="container">
+			<div class="top_footer">
+				<img src="../../assets/img/emblem.jpg" alt="">
+        <h1>Могилевский государственный медицинский колледж</h1>
+			</div>
+			<h3>Бланк заявки на подачу документов для поступления</h3>
+			<h4>Предназначен для граждан Республики Беларусь и лиц, имеющих вид на жительство в Республике Беларусь</h4>
+			<div class="blank">
+					<div class="info">
+							<p class="italic">ВНИМАНИЕ! Поля, которые помечены знаком * обязательны для заполнения! Заполняйте свои данные внимательно и правильно. После того, как вы заполните бланк еще раз внимательно проверьте введенные данные. После того, как вы будете уверены в том, что все данные введены верно, нажмите на кнопку "Отправить". Полученный PDF файл необходимо распечатать и предъявить приемной комиссии.</p>
+							<p class="italic">Правила заполнения:</p>
+							<ul class="italic">
+									<li>Если какие-то данные отсутствуют, к примеру, вы не имеете детей, льгот и т.п., то эти поля нужно оставить пустыми;</li>
+									<li>Все аббревиатуры  необходимо писать заглавными буквами;</li>
+									<li>Точки в конце НЕ СТАВИТЬ!</li>
+							</ul>
+							<a href="../../assets/file/мануал.pdf">Скачать руководство пользователя.</a><br>
+							<a href="../../assets/file/Памятка  абитуриента.pdf">Скачать скачать памятку сокращений.</a><br>
+							<a href="../../assets/file/Приложение 1.pdf">Скачать образец заполнения.</a><br>
+					</div> 
+					
+
+				
+
+        <form id="dynamicForm" method="POST"></form>
+        <button  id="submitForm">Отправить</button>
+        <div id="errorMessage" style="color: red;"></div>
+    </div>
+		<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.inputmask/5.0.6/jquery.inputmask.min.js"></script>
+    <script src="form-display.js"></script>
+</body>
+</html>

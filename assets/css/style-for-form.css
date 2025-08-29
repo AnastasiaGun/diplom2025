@@ -1,0 +1,577 @@
+/* Общие настройки */
+* {
+	box-sizing: border-box;
+}
+
+body {
+	font-family: 'Arial', sans-serif;
+	background-color: #f4f4f4;
+	margin: 0;
+	padding: 20px;
+	-webkit-font-smoothing: antialiased; /* Для сглаживания шрифтов в webkit браузерах */
+	-moz-osx-font-smoothing: grayscale; /* Для сглаживания шрифтов в Firefox на macOS */
+	line-height: 1.6; /* Улучшение читаемости текста */
+}
+
+div {
+	margin: 5px 0;
+}
+
+form {
+	display: flex;
+	flex-direction: column;
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+h1 {
+	text-align: center;
+	color: #333;
+	margin-bottom: 20px;
+}
+
+/* Общие стили для полей ввода */
+input,
+select,
+textarea,
+button,
+#clearFieldsLink {
+	border-radius: .5em;
+	border: 1px solid #ddd;
+	margin: 5px 0;
+	padding: 10px;
+	font-size: 16px;
+	max-width: 100%;
+	box-sizing: border-box;
+	-webkit-appearance: none; /* Убирает стилизацию по умолчанию для input */
+	-moz-appearance: none;
+	appearance: none;
+}
+
+/* Поля ввода и textarea занимают всю ширину контейнера */
+input,
+select,
+textarea {
+	width: 100%;
+	transition: border-color 0.3s ease;
+}
+
+/* Фокус на полях ввода */
+input:focus,
+select:focus,
+textarea:focus {
+	border-color: #557A95;
+	outline: none;
+}
+
+/* Настройки для textarea */
+textarea {
+	resize: vertical;
+	height: 70px;
+	font-family: inherit;
+	font-size: 16px;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+
+#submissionData {
+	resize: none;
+	overflow-y: auto;
+}
+
+#editor {
+	border-radius: .5em;
+	border: 1px solid #ddd;
+	padding: 10px;
+	height: 200px;
+	resize: none;
+	overflow-y: auto;
+}
+
+/* Кнопки */
+button {
+	width: 100%;
+	border: unset;
+	cursor: pointer;
+	background-color: #7395AE;
+	color: white;
+	transition: background-color 0.3s ease, transform 0.2s ease;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	appearance: none;
+}
+
+button:hover {
+	background-color: #557A95;
+	transform: translateY(-2px);
+}
+
+button:active {
+	transform: translateY(0);
+}
+
+/* Списки */
+ul {
+	list-style-type: none;
+	padding: 0;
+}
+
+li {
+	padding: 0px 10px;
+	border: 1px solid #ddd;
+	border-radius: .5em;
+	margin: 5px 0;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+/* Метки */
+label {
+	display: flex;
+	align-items: center;
+}
+
+/* Таблицы */
+table {
+	width: 100%;
+	border-collapse: collapse;
+	margin: 20px 0;
+	border: 1px solid #ddd;
+	border-radius: .5em;
+	overflow: hidden;
+	transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+th {
+	background-color: #a8aaa8;
+	color: white;
+	padding: 10px;
+	text-align: left;
+}
+
+td {
+	border: 1px solid #ddd;
+	padding: 8px;
+	word-wrap: break-word;
+}
+
+tr:nth-child(even) {
+	background-color: #f2f2f2;
+}
+
+tr:hover {
+	background-color: #ddd;
+}
+
+/* Чекбоксы */
+.required-checkbox {
+	margin-left: 5px;
+}
+
+/* Контейнер формы */
+.container {
+	max-width: 800px;
+	margin: auto;
+	background: #fff;
+	padding: 20px;
+	border-radius: .5em;
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+	transition: box-shadow 0.3s ease;
+}
+
+.container:hover {
+	box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Ссылка для очистки полей */
+#clearFieldsLink {
+	display: inline-block;
+	margin-bottom: 10px;
+	padding: 5px 10px;
+	background-color: #B1A296;
+	color: white;
+	text-decoration: none;
+	transition: background-color 0.3s;
+}
+
+#clearFieldsLink:hover {
+	background-color: #b1a296;
+}
+
+/* Элемент на всю ширину */
+.full-width {
+	width: 100%;
+	box-sizing: border-box;
+}
+
+/* Контейнер для полей */
+#pole-container{
+	width: 100%;
+	display: flex;
+}
+#pole-container > div:nth-of-type(1) {
+	width: 65%;
+}
+#pole-container > div:nth-of-type(2) {
+	width: 35%;
+}
+
+/* Контейнер для кнопок действий */
+.button-container {
+	display: flex;
+	flex-direction: row;
+	margin: 5px;
+	justify-content: center;
+	flex-wrap: wrap;
+}
+
+/* Стили для кнопок действий (редактирование, удаление, перемещение) */
+.edit-btn, .delete-btn, .move-up-btn, .move-down-btn {
+	border-radius: .5em;
+	border: none;
+	cursor: pointer;
+	padding: 5px 10px;
+	margin: 2px;
+	font-size: 14px;
+	transition: background-color 0.3s ease, transform 0.2s ease;
+	white-space: nowrap; /* Запрещаем перенос текста */
+	color: white;
+	display: inline-block; /* кнопки теперь растягиваются по контенту */
+}
+
+.move-up-btn,
+.move-down-btn {
+	background-color: #4888ce;
+}
+
+.move-up-btn:hover,
+.move-down-btn:hover {
+	background-color: #2c5b8d;
+}
+
+.edit-btn {
+	background-color: #4888ce;
+}
+
+.edit-btn:hover {
+	background-color: #2c5b8d;
+}
+
+.delete-btn {
+	background-color: #b1a296;
+}
+
+.delete-btn:hover {
+	background-color: #b19b89;
+}
+
+/* Модальное окно */
+.modal {
+	display: none;
+	position: fixed;
+	z-index: 1;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	overflow: auto;
+	background-color: rgba(0, 0, 0, 0.4);
+	padding-top: 60px;
+}
+
+.modal-content {
+	background-color: #fefefe;
+	margin: 5% auto;
+	padding: 20px;
+	border: 1px solid #888;
+	border-radius: .5em;
+	width: 80%;
+	max-height: 80vh;
+	overflow-y: auto;
+	max-width: 95%;
+}
+
+/* Отображение полных данных */
+#fullData {
+	white-space: pre-wrap;
+	word-wrap: break-word;
+	max-height: 70vh;
+	overflow-y: auto;
+	font-family: monospace;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+/* Кнопка закрытия модального окна */
+.close {
+	color: #aaa;
+	float: right;
+	font-size: 28px;
+	font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+	color: black;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+/* Пагинация */
+.pagination {
+	display: flex;
+	justify-content: center;
+	margin: 20px 0;
+}
+
+.pagination button {
+	margin: 0 5px;
+	padding: 10px 15px;
+	border: none;
+	background-color: #7395AE;
+	color: white;
+	cursor: pointer;
+	border-radius: 5px;
+	width: auto;
+}
+
+.pagination button:disabled {
+	background-color: #ccc;
+	cursor: not-allowed;
+}
+input[type="checkbox"] {
+	-webkit-appearance: checkbox; /* Для Chrome, Safari */
+	-moz-appearance: checkbox; /* Для Firefox */
+	appearance: checkbox; /* Для остальных браузеров */
+	width: auto; /* Убираем переопределение ширины*/
+	height: auto; /* Убираем переопределение высоты*/
+	padding: 0;
+	margin: 0 0 0 5px; /* Увеличиваем отступ справа от чекбокса */
+	vertical-align: middle; /* Выравниваем по вертикали относительно label*/
+	border: 1px solid #ddd;
+	border-radius: 0.2em;
+}
+
+input[type="checkbox"]:focus {
+	outline: 1px solid #557A95; /* фокус на чекбоксе */
+}
+.required-checkbox{
+margin: 0 0 0 5px;
+}
+/* Ссылка назад */
+.back-link {
+	display: inline-block;
+	margin-bottom: 10px;
+	padding: 10px 10px;
+	background-color: #949299;
+	color: white;
+	text-decoration: none;
+	border-radius: .5em;
+	transition: background-color 0.3s;
+}
+
+.back-link:hover {
+	background-color: #918d9c;
+}
+
+/* Панель инструментов */
+.toolbar {
+	display: flex;
+	gap: 10px;
+	margin-bottom: 20px;
+	flex-wrap: wrap;
+}
+
+.toolbar button,
+.toolbar select {
+	background-color: #ccc;
+	border: none;
+	padding: 10px;
+	cursor: pointer;
+	flex: 0 1 auto;
+}
+
+.toolbar button:hover,
+.toolbar select:hover {
+	background-color: #aaa;
+}
+
+.toolbar select {
+	padding: 5px;
+	flex: 0 1 auto;
+}
+/* Футер */
+.top_footer {
+margin-top: 20px;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+.top_footer img{
+height: 100px;
+padding-right: 20px;      
+}
+h3{
+margin-top: 20px;
+color: #333;
+}
+h4{
+margin-top: 3px;
+margin-bottom: 20px;
+color: #333;
+}
+a {
+color: #333;
+text-decoration: none;
+}
+.italic{
+font-style: italic;
+}
+
+.blank ul{
+margin-bottom: 20px;
+}
+.blank p{
+margin-bottom: 10px;
+}
+.info p{
+margin-bottom: 10px;
+
+}
+.info a{
+color: #FF0000;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+	body {
+			padding: 10px;
+	}
+
+	.container {
+			padding: 15px;
+			max-width: 95%;
+	}
+
+	#text-input {
+			width: 100%;
+			height: auto;
+	}
+
+	.top_footer {
+			flex-direction: column;
+			align-items: center;
+			text-align: center;
+	}
+
+	.top_footer img {
+			padding-right: 0;
+			margin-bottom: 10px;
+	}
+
+	.top_footer h1 {
+			width: 100%;
+	}
+
+	.button-container {
+			flex-direction: column;
+	}
+}
+
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 600px) {
+	.toolbar {
+			flex-direction: column;
+			align-items: stretch;
+			gap: 5px;
+	}
+
+	.toolbar button,
+	.toolbar select {
+			width: 100%;
+	}
+}
+
+
+@media (max-width: 480px) {
+	.pagination button {
+			padding: 8px 12px;
+			font-size: 0.9em;
+	}
+.button-container {
+	flex-direction: column;
+}
+
+#pole-container > div {
+	width: 100%;
+}
+}
+input[type="number"]::-webkit-inner-spin-button,
+	input[type="number"]::-webkit-outer-spin-button {
+		-webkit-appearance: none;
+		margin: 0;
+	}
+
+
+input[type=number]::-moz-inner-spin-button,
+	input[type=number]::-moz-outer-spin-button {
+		-moz-appearance: none;
+		margin: 0;
+	}
+
+#submissionsTable {
+	width: 100%;
+	border-collapse: collapse;
+	margin-top: 20px;
+	font-size: 14px; /* Уменьшаем размер шрифта */
+}
+#submissionsTable th, #submissionsTable td {
+	border: 1px solid #ddd;
+	padding: 8px;
+	text-align: left;
+	white-space: normal;
+	word-wrap: break-word;
+}
+#submissionsTable th {
+	text-align: center; /* Добавлено выравнивание по центру */
+}
+
+#submissionsTable tr:nth-child(even) {
+	background-color: #f9f9f9;
+}
+
+#submissionsTable th {
+	font-size: 13px;
+}
+#submissionsTable td {
+	font-size: 12px;
+}
+#redactUserTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 14px;
+}
+#redactUserTable th, #redactUserTable td {
+    border: 1px solid #ddd;
+    padding: 8px;
+	text-align: left;
+	white-space: normal;
+	word-wrap: break-word;
+}
+#redactUserTable th {
+    text-align: center;
+}
+
+#redactUserTable tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+#redactUserTable th {
+	font-size: 13px;
+}
+#redactUserTable td {
+	font-size: 12px;
+}

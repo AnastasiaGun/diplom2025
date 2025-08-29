@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конструктор таблиц</title>
+    <link rel="stylesheet" href="style-constructor-table.css">
+		<script src="../auth.js"></script> 
+		<style>
+			.container {
+				max-width: 100%;
+			}
+		</style>
+</head>
+<body>
+	<div class="container">
+		<h1>Конструктор таблиц</h1>
+		<a href="table.html" class="back-link">Назад</a><br>
+        <div class="input-group">
+           <label for="tableNameInput">Название таблицы:</label>
+          <input type="text" id="tableNameInput" placeholder="Введите название таблицы">
+      </div>
+        <div class="input-group">
+            <label for="additionalInfoInput">Дополнительная информация:</label>
+            <textarea id="additionalInfoInput" placeholder="Введите дополнительную информацию"></textarea>
+        </div>
+        <div id="tableContainer">
+          <table id="customTable"></table>
+        </div>
+		<div class="button-container">
+			<button id="addRowBtn">Добавить строку</button>
+			<button id="removeRowBtn">Удалить строку</button>
+			<button id="addColBtn">Добавить столбец</button>
+			<button id="removeColBtn">Удалить столбец</button>
+			<button id="mergeCellsBtn">Объединить ячейки</button>
+			<button id="splitCellBtn">Разделить ячейку</button>
+		</div>
+    
+    <div id="tableContainer">
+        <table id="customTable">
+            <thead>
+                <tr></tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    </div>
+
+		<div class="button-container">
+			<button id="saveTableBtn">Сохранить таблицу</button>
+		</div>
+	</div>
+    
+    <script src="constructor-table.js"></script>
+		<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	<script>
+		window.onload = function() {
+				checkUserAuthentication([2]); // Разрешить доступ для секретарей (1) и администраторов (2)
+		};
+	</script>
+</body>
+</html>

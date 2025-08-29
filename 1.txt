@@ -1,0 +1,108 @@
+admin/client/client.html
+
+admin/client/client.js
+
+admin/edit-submissions/edit-submissions.html
+
+admin/edit-submissions/edit-submission.js
+
+admin/edit-submissions/submissions.html
+
+admin/edit-submissions/submissions.js
+
+student/form-display/form-display.html
+
+student/form-display/form-display.js
+
+server.js
+
+-------
+
+registration.html
+
+registration.js
+
+login.html
+
+login.js
+
+dashboard.html
+
+server.js
+
+------
+
+redact-user.html
+
+redact-user.js
+
+redact.html
+
+server.js
+
+--------
+constructor-pdf.html
+
+constructor-pdf.js
+
+server.js
+
+------
+
+constructor-table.html
+
+constructor-table.js
+
+edit.html
+
+edit.js
+
+edit-table.html
+
+edit-table.js
+
+table.html
+
+table.js
+
+view-table.html
+
+view-table.js
+
+server.js
+
+структура базы данных
+таблица `form_fields`
+idПервичный	int(11)			
+label	varchar(255)	
+field_type	enum('text','number','email','date','short_text','long_text','dropdown','header','radio','phone','passport')
+order_index	int(11)			
+dropdown_values	json			
+is_required	tinyint(1)
+radio_values	json
+
+таблица `form_submissions`
+idПервичный	int(11)			
+submission_data	json		
+reated_at	timestamp	
+
+таблица `users`
+id Первичный	int(11)
+full_name	varchar(255)
+password	varchar(255)
+status	int(11)	
+created_at	timestamp	
+loginИндекс	varchar(255)	
+
+
+таблица   pdf_structure 
+id INT(11) PRIMARY KEY 
+template_name VARCHAR(255) 
+template_content TEXT 
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
+
+таблица `custom_tables`
+id Первичный 	int 			
+table_name Индекс 	varchar(255) 	
+table_data 	text 			

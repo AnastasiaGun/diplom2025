@@ -1,0 +1,292 @@
+body {
+	font-family: 'Arial', sans-serif;
+	background-color: #f4f4f4;
+	margin: 0;
+	padding: 20px;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+form {
+	display: flex;
+	flex-direction: column;
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+h1 {
+	text-align: center;
+	color: #333;
+	margin-bottom: 20px;
+}
+
+button {
+	border-radius: .5em;
+	border: 1px solid #ddd;
+	margin: 5px 0;
+	font-size: 14px;
+	max-width: 100%;
+	box-sizing: border-box;
+	width: 100%;
+	border: unset;
+	cursor: pointer;
+	background-color: #7395AE;
+	color: white;
+	transition: background-color 0.3s ease, transform 0.2s ease;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	appearance: none;
+}
+
+button:hover {
+	transform: translateY(-2px);
+}
+
+button:active {
+	transform: translateY(0);
+}
+
+a {
+	text-decoration: none;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+a:hover {
+	transform: translateY(-2px);
+}
+
+a:active {
+	transform: translateY(0);
+}
+
+a, input, select, textarea, button {
+	border-radius: .5em;
+	border: 1px solid #ddd;
+	margin: 5px;
+	padding: 7px;
+	font-size: 16px;
+	max-width: 100%;
+	box-sizing: border-box;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+input, select, textarea, #text-input {
+	width: 100%;
+	transition: border-color 0.3s ease;
+}
+
+input:focus, select:focus, textarea:focus, #text-input:focus {
+	border-color: #557A95;
+	outline: none;
+}
+
+.container {
+	max-width: 800px;
+	margin: auto;
+	background: #fff;
+	padding: 20px;
+	border-radius: .5em;
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+	transition: box-shadow 0.3s ease;
+}
+
+.container:hover {
+	box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.button-container {
+	margin-top: 20px;
+	display: flex;
+	justify-content: space-between;
+	margin-bottom: 5px;
+	flex-wrap: wrap;
+}
+
+.button-container button {
+	padding: 5px 10px;
+	cursor: pointer;
+	color: #fff;
+	margin-bottom: 5px;
+}
+
+.button-container > button {
+	flex: 1;
+	margin: 2px;
+}
+
+
+.align-buttons, .font-size-buttons, .f-buttons, .label-buttons {
+	border-radius: .5em;
+	box-sizing: border-box;
+	display: flex;
+}
+
+.align-buttons-box, .font-size-buttons-box {
+	border-radius: .5em;
+	border: 1px solid #ddd;
+	margin: 5px;
+	display: flex;
+}
+
+.f-buttons button, .label-buttons button {
+	color: #fff;
+	margin: 5px;
+}
+
+.align-button, .font-size-button {
+	border: none;
+	background: transparent;
+	font-size: 24px;
+	cursor: pointer;
+}
+
+.align-button:hover, .font-size-button:hover {
+	color: blue;
+}
+
+.align-button.active, .font-size-button.active {
+	color: blue;
+	font-weight: bold;
+}
+
+#text-input {
+	width: 21cm;
+	height: 12cm;
+	font-family: "Times New Roman", serif;
+	font-size: 12pt;
+	border: 1px solid #ccc;
+	padding: 10px;
+	box-sizing: border-box;
+	resize: none;
+	display: block;
+	margin: 0 auto;
+	margin-bottom: 20px;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+.generate-pdf-button {
+	display: block;
+	margin: 0 auto;
+	padding: 10px 20px;
+	font-size: 16px;
+	cursor: pointer;
+}
+
+.back-link {
+	display: inline-block;
+	margin-bottom: 10px;
+	padding: 10px 10px;
+	background-color: #949299;
+	color: white;
+	text-decoration: none;
+	border-radius: .5em;
+	transition: background-color 0.3s;
+}
+
+.back-link:hover {
+	background-color: #918d9c;
+}
+
+.selected-cell {
+	background-color: #cce5ff !important;
+}
+
+.top_footer {
+	margin-top: 20px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.top_footer img {
+	height: 100px;
+	padding-right: 20px;
+}
+.top_footer h1 {
+	margin-bottom: 10px;
+	width: auto;
+}
+
+h3 {
+	margin-top: 20px;
+	color: #333;
+}
+
+h4 {
+	margin-top: 3px;
+	margin-bottom: 20px;
+	color: #333;
+}
+
+a {
+	color: #333;
+	text-decoration: none;
+}
+
+
+/* Стили для pre */
+#additionalInfoContainer pre {
+	white-space: pre-wrap;
+	font-family: inherit;
+	margin-bottom: 10px;
+	line-height: 1.6;
+	font-size: 16px;
+}
+
+#additionalInfoInput {
+	resize: vertical; /* Разрешаем изменение размера только по вертикали */
+	height: 120px;
+	min-height: 100px; /* Устанавливаем min-height */
+	padding: 10px; /* добавляем padding, что бы не сливалось с границей */
+	font-size: 16px;
+	width: 100%;
+	box-sizing: border-box;
+	border: 1px solid #ddd;
+	border-radius: .5em;
+}
+
+
+/* Адаптивность */
+@media (max-width: 768px) {
+	body {
+			padding: 10px;
+	}
+	.container {
+			padding: 15px;
+			max-width: 95%;
+	}
+	#text-input {
+			width: 100%;
+			height: auto;
+	}
+	.button-container {
+			flex-direction: column;
+			align-items: stretch;
+			gap: 5px;
+	}
+	.button-container button {
+			width: 100%;
+	}
+	.top_footer {
+			flex-direction: column;
+			align-items: center;
+			text-align: center;
+	}
+	.top_footer img {
+			padding-right: 0;
+			margin-bottom: 10px;
+	}
+	.top_footer h1 {
+			width: 100%;
+	}
+	#tableContainer {
+			overflow-x: auto;
+	}
+	#customTable {
+			overflow-x: auto;
+			font-size: 12px;
+	}
+}

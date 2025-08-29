@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактор таблицы</title>
+    <link rel="stylesheet" href="style-constructor-table.css">
+		<script src="../auth.js"></script> 
+		<style>
+			.container {
+				max-width: 100%;
+			}
+		</style>
+</head>
+<body>
+	<div class="container">
+		<h1>Редактор таблицы</h1>
+		<a href="edit.html" class="back-link">Назад</a><br>
+    <div id="tableContainer">
+        <table id="customTable">
+        </table>
+    </div>
+    <button id="saveTableBtn">Сохранить изменения</button>
+	</div>
+   
+    <script src="edit-table.js"></script>
+		<script>
+			window.onload = function() {
+					checkUserAuthentication([1]); // Разрешить доступ для секретарей (1) и администраторов (2)
+			};
+		</script>
+</body>
+</html>

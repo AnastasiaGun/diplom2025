@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактирование пользователя</title>
+    <link rel="stylesheet" href="../../assets/css/style-for-form.css">
+    <script src="../auth.js"></script> 
+</head>
+<body>
+    <div class="container">
+        <h1>Редактирование пользователя</h1>
+        <form id="editUserForm">
+            <input type="hidden" id="user_id" name="user_id">
+            <label for="full_name">ФИО:</label>
+            <input type="text" id="full_name" name="full_name" required>
+            <br>
+            <label for="status">Статус:</label>
+            <select id="status" name="status">
+                <option value="0">Неактивный</option>
+                <option value="1">Секретарь</option>
+                <option value="2">Администратор</option>
+            </select>
+            <br>
+            <button type="submit">Сохранить</button>
+        </form>
+    </div>
+
+    <script src="redact-user.js"></script>
+    <script>
+        window.onload = function() {
+            checkUserAuthentication([2]); // Разрешить доступ для секретарей (1) и администраторов (2)
+        };
+    </script>
+</body>
+</html>

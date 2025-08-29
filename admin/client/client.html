@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админка</title>
+    <link rel="stylesheet" href="..\..\assets\css\style-for-form.css">
+		<script src="../auth.js"></script> 
+</head>
+<body>
+    <div class="container">
+        <h1>Управление полями формы</h1>
+				<a href="../dashboard.html" class="back-link">Назад</a>
+        <form id="fieldForm">
+            <a href="#" id="clearFieldsLink" onclick="clearFields()">Очистить</a>
+            <input type="text" id="label" name="label" placeholder="Название поля" required>
+            <select id="field_type" name="field_type" required onchange="fieldTypeChanged()">
+								<option value="header">Оглавление блока</option>
+                <option value="short_text">Короткий текст</option>
+                <option value="long_text">Длинный текст</option>
+                <option value="number">Числовое</option>                
+                <option value="date">Дата</option>
+                <option value="dropdown">Выпадающий список</option>
+                <option value="radio">Радиокнопки</option>
+                <option value="phone">Телефон</option> 
+                <option value="passport">Паспорт</option>                
+								<option value="email">Email</option>
+            </select>
+            <div id="dropdownValuesContainer" style="display: none;">
+                <input type="text" id="dropdown_values" name="dropdown_values" placeholder="Значения через запятую" class="full-width" />
+            </div>
+            <div id="radioValuesContainer" style="display: none;">
+                <input type="text" id="radio_values" name="radio_values" placeholder="Значения через запятую" class="full-width"/>
+            </div>
+            <input type="number" id="order_index" name="order_index" placeholder="Порядок">
+            <label>
+                Обязательное поле
+                <input type="checkbox" id="is_required" name="is_required" class="required-checkbox">
+            </label>
+            <button type="submit" id="submitButton">Добавить поле</button>
+        </form>
+        <ul id="fieldsList"></ul>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.inputmask/5.0.6/jquery.inputmask.min.js"></script>
+    <script src="client.js"></script>
+    <script>
+			window.onload = function() {
+					checkUserAuthentication([2]); // Разрешить доступ для секретарей (1) и администраторов (2)
+			};
+		</script>
+</body>
+</html>
